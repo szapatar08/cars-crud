@@ -11,76 +11,116 @@
             "lastPrice":""
         },
         {
-            "name":"Koenigsegg",
+            "name":"Nissan GT-R",
             "type":"Sport",
-            "img": "car-banner-1.svg",
-            "litre":"90",
+            "img": "car-banner-2.svg",
+            "litre":"80",
             "trans":"Manual",
             "people":"2",
-            "price":"$99.00",
+            "price":"$80.00",
+            "lastPrice":"$100.00"
+        },
+        {
+            "name":"Rolls-Royce",
+            "type":"Sedan",
+            "img": "car-banner-1.svg",
+            "litre":"70",
+            "trans":"Manual",
+            "people":"4",
+            "price":"$96.00",
             "lastPrice":""
         },
         {
-            "name":"Koenigsegg",
+            "name":"Nissan GT-R",
             "type":"Sport",
-            "img": "car-banner-1.svg",
-            "litre":"90",
+            "img": "car-banner-2.svg",
+            "litre":"80",
             "trans":"Manual",
             "people":"2",
-            "price":"$99.00",
-            "lastPrice":"$80.00"
-        },
-        {
-            "name":"Koenigsegg",
-            "type":"Sport",
-            "img": "car-banner-1.svg",
-            "litre":"90",
-            "trans":"Manual",
-            "people":"2",
-            "price":"$99.00",
-            "lastPrice":""
+            "price":"$80.00",
+            "lastPrice":"$100.00"
         }
     ] ,
 
     "recomendationCars": [
             {
-            "name":"Koenigsegg",
-            "type":"Sport",
+            "name":"All New Rush",
+            "type":"SUV",
             "img": "car-banner-1.svg",
-            "litre":"90",
+            "litre":"70",
             "trans":"Manual",
-            "people":"2",
-            "price":"$99.00",
-            "lastPrice":""
-        },
-        {
-            "name":"Koenigsegg",
-            "type":"Sport",
-            "img": "car-banner-1.svg",
-            "litre":"90",
-            "trans":"Manual",
-            "people":"2",
-            "price":"$99.00",
-            "lastPrice":""
-        },
-        {
-            "name":"Koenigsegg",
-            "type":"Sport",
-            "img": "car-banner-1.svg",
-            "litre":"90",
-            "trans":"Manual",
-            "people":"2",
-            "price":"$99.00",
+            "people":"6",
+            "price":"$72.00",
             "lastPrice":"$80.00"
         },
         {
-            "name":"Koenigsegg",
-            "type":"Sport",
+            "name":"CR-V",
+            "type":"SUV",
+            "img": "car-banner-2.svg",
+            "litre":"80",
+            "trans":"Manual",
+            "people":"6",
+            "price":"$80.00",
+            "lastPrice":""
+        },
+        {
+            "name":"All New Terios",
+            "type":"SUV",
             "img": "car-banner-1.svg",
             "litre":"90",
             "trans":"Manual",
-            "people":"2",
-            "price":"$99.00",
+            "people":"6",
+            "price":"$74.00",
+            "lastPrice":""
+        },
+        {
+            "name":"CR-V",
+            "type":"SUV",
+            "img": "car-banner-2.svg",
+            "litre":"80",
+            "trans":"Manual",
+            "people":"6",
+            "price":"$80.00",
+            "lastPrice":""
+        },
+        {
+            "name":"All New Rush",
+            "type":"SUV",
+            "img": "car-banner-2.svg",
+            "litre":"70",
+            "trans":"Manual",
+            "people":"6",
+            "price":"$72.00",
+            "lastPrice":"$80.00"
+        },
+        {
+            "name":"CR-V",
+            "type":"SUV",
+            "img": "car-banner-1.svg",
+            "litre":"80",
+            "trans":"Manual",
+            "people":"6",
+            "price":"$80.00",
+            "lastPrice":""
+        },
+        {
+            "name":"All New Terios",
+            "type":"SUV",
+            "img": "car-banner-2.svg",
+            "litre":"90",
+            "trans":"Manual",
+            "people":"6",
+            "price":"$74.00",
+            "lastPrice":""
+        },
+        {
+            "name":"CR-V",
+            "type":"SUV",
+            "img": "car-banner-1.svg",
+            "litre":"80",
+            "trans":"Manual",
+            "people":"6",
+            "price":"$80.00",
             "lastPrice":""
         }
     ]
