@@ -6,27 +6,122 @@
     <title>Cars Crud</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-white">
-    <header class="flex justify-between p-4">
-        <img src="imgs/icon.svg" alt="Cars crud icon" class="w-24">
+<body>
+    <header class="flex justify-between p-4 bg-white lg:px-16">
+        <section class="flex items-center">
+            <img src="imgs/icon.svg" alt="Cars crud icon" class="w-24">
+            <p class="text-3xl text-blue-900 font-bold hidden lg:block">CarsCrud</p>
+        </section>
         <img src="imgs/profile-pic.svg" alt="Profile picture" class="w-10">
     </header>
-    <main>
+
+    <main class="bg-gray-50 py-8">
         <input type="text" name="search" id="search" placeholder="Buscar vehiculo" class="block p-4 border border-gray-300 w-8/10 rounded-lg mx-auto">
-        <section class="my-8 w-8/10 mx-auto flex flex-wrap gap-8 justify-center xl:flex-nowrap">
-            <article class="bg-blue-400 p-8 rounded-2xl xl:w-5/10">
+
+        <section class="my-8 w-8/10 mx-auto grid grid-cols-1 gap-8 md:grid-cols-2">
+            <article class="bg-blue-400 p-8 rounded-2xl">
                 <h2 class="text-white font-bold text-xl">The Best Platform for Car Rental</h2>
                 <p class="text-white my-4">Ease of doing a car rental safely and reliably. Of course at a low price.</p>
                 <a href="#" class="inline-block bg-blue-800 text-white py-4 px-12 rounded-lg">Rental Car</a>
                 <img src="imgs/car-banner-1.svg" alt="Car banner 1" class="w-8/10 mt-8 mx-auto">
             </article>
-            <article class="bg-blue-800 p-8 rounded-2xl xl:w-5/10">
+            <article class="bg-blue-800 p-8 rounded-2xl">
                 <h2 class="text-white font-bold text-xl">Easy way to rent a car at a low price</h2>
                 <p class="text-white my-4">Providing cheap car rental services and safe and comfortable facilities.</p>
                 <a href="#" class="inline-block bg-blue-400 text-white py-4 px-12 rounded-lg">Rental Car</a>
                 <img src="imgs/car-banner-2.svg" alt="Car banner 1" class="w-8/10 mt-8 mx-auto">
             </article>
         </section>
+
+        <p class="w-8/10 mx-auto text-gray-500 font-bold">Popular Car</p>
+
+        <section class="my-8 w-8/10 mx-auto grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <article class="bg-white p-8 rounded-2xl">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-xl">All New Rush <span class="block text-gray-500 font-bold">SUV</span></h2>
+                    <svg class="stroke-gray-500 w-1/10 hover:fill-red-500 hover:stroke-none lg:w-8/100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z" stroke-width="0.984" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                </div>
+
+                <div class="flex justify-between my-8">
+                    <img src="imgs/car-banner-2.svg" alt="Car banner 1" class="w-6/10 mt-8">
+                    <div class="flex flex-col justify-around text-gray-500">
+                        <p>70L</p>
+                        <p>Manual</p>
+                        <p>6 People</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <p class="font-bold">$72.00/<span class="text-gray-500">day</span><span class="block  text-gray-500 line-through">$80.00</span></p>
+                    <a href="#" class="inline-block bg-blue-800 text-white py-2 px-4 rounded-lg">Rental Now</a>
+                </div>
+            </article>
+
+            <article class="bg-white p-8 rounded-2xl">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-xl">All New Rush <span class="block text-gray-500 font-bold">SUV</span></h2>
+                    <svg class="stroke-gray-500 w-1/10 hover:fill-red-500 hover:stroke-none lg:w-8/100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z" stroke-width="0.984" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                </div>
+
+                <div class="flex justify-between my-8">
+                    <img src="imgs/car-banner-2.svg" alt="Car banner 1" class="w-6/10 mt-8">
+                    <div class="flex flex-col justify-around text-gray-500">
+                        <p>70L</p>
+                        <p>Manual</p>
+                        <p>6 People</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <p class="font-bold">$72.00/<span class="text-gray-500">day</span><span class="block  text-gray-500 line-through">$80.00</span></p>
+                    <a href="#" class="inline-block bg-blue-800 text-white py-2 px-4 rounded-lg">Rental Now</a>
+                </div>
+            </article>
+
+            <article class="bg-white p-8 rounded-2xl">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-xl">All New Rush <span class="block text-gray-500 font-bold">SUV</span></h2>
+                    <svg class="stroke-gray-500 w-1/10 hover:fill-red-500 hover:stroke-none lg:w-8/100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z" stroke-width="0.984" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                </div>
+
+                <div class="flex justify-between my-8">
+                    <img src="imgs/car-banner-2.svg" alt="Car banner 1" class="w-6/10 mt-8">
+                    <div class="flex flex-col justify-around text-gray-500">
+                        <p>70L</p>
+                        <p>Manual</p>
+                        <p>6 People</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <p class="font-bold">$72.00/<span class="text-gray-500">day</span><span class="block  text-gray-500 line-through">$80.00</span></p>
+                    <a href="#" class="inline-block bg-blue-800 text-white py-2 px-4 rounded-lg">Rental Now</a>
+                </div>
+            </article>
+
+            <article class="bg-white p-8 rounded-2xl">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-xl">All New Rush <span class="block text-gray-500 font-bold">SUV</span></h2>
+                    <svg class="stroke-gray-500 w-1/10 hover:fill-red-500 hover:stroke-none lg:w-8/100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z" stroke-width="0.984" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                </div>
+
+                <div class="flex justify-between my-8">
+                    <img src="imgs/car-banner-2.svg" alt="Car banner 1" class="w-6/10 mt-8">
+                    <div class="flex flex-col justify-around text-gray-500">
+                        <p>70L</p>
+                        <p>Manual</p>
+                        <p>6 People</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <p class="font-bold">$72.00/<span class="text-gray-500">day</span><span class="block  text-gray-500 line-through">$80.00</span></p>
+                    <a href="#" class="inline-block bg-blue-800 text-white py-2 px-4 rounded-lg">Rental Now</a>
+                </div>
+            </article>
+        </section>
     </main>
+
+
 </body>
 </html>
