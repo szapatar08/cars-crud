@@ -23,7 +23,7 @@ export async function getElement(url, htmlInnerElement,) {
 
                         <div class="flex justify-between items-center">
                             <p class="font-bold">${user.price}/<span class="text-gray-500">day</span><span class="block  text-gray-500 line-through">${user.lastPrice}</span></p>
-                            <a href="#" class="inline-block bg-blue-800 text-white py-2 px-4 rounded-lg">Rental Now</a>
+                            <a href="#" class="inline-block bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-900">Rental Now</a>
                         </div>
                     </article>`;
     }
