@@ -1,5 +1,5 @@
 {
-    "popularCars": [
+    "cars": [
             {
             "name":"Koenigsegg",
             "type":"Sport",
@@ -39,11 +39,8 @@
             "people":"2",
             "price":"$80.00",
             "lastPrice":"$100.00"
-        }
-    ] ,
-
-    "recomendationCars": [
-            {
+        },
+        {
             "name":"All New Rush",
             "type":"SUV",
             "img": "car-banner-1.svg",
