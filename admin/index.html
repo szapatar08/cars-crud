@@ -17,44 +17,44 @@
                 <!--NAME input-->
                 <div class="w-8/10">
                     <label for="name">Car's Name</label>
-                    <input type="text" name="name" placeholder="Rolls-Royce" id="name" class="border-2 border-gray-500 rounded-2xl px-4 w-full py-2">
+                    <input type="text" name="name" placeholder="Rolls-Royce" id="name" required class="border-2 border-gray-500 rounded-2xl px-4 w-full py-2">
                 </div>
                 <!--TYPE input-->
                 <div class="w-8/10">
                     <label for="type">Car's Type</label>
-                    <input type="text" name="type" placeholder="Sedan" id="type" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                    <input type="text" name="type" placeholder="Sedan" id="type" required class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
                 <!--IMG input-->
                 <div class="w-8/10">
                     <label for="img" class="border-2 border-gray-500 p-2 hover:bg-gray-300 rounded-2xl">Upload SVG</label>
-                    <input type="file" name="img" accept=".svg" id="img" class="hidden">
+                    <input type="file" name="img" accept=".svg" id="img" required class="hidden">
                 </div>
                 <!--LITRE input-->
                 <div class="w-8/10">
                     <label for="litre">Car's Litres</label>
-                    <input type="number" name="litre" id="litre" placeholder="70" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                    <input type="number" name="litre" id="litre" required placeholder="70" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
                 <!--TRANS input-->
                 <div class="w-8/10">
                     <label for="trans">Car's Transmition</label>
-                    <input type="text" name="trans" id="trans" placeholder="Manual" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                    <input type="text" name="trans" id="trans" required placeholder="Manual" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
                 <!--PEOPLE input-->
                 <div class="w-8/10">
                     <label for="people">People Capacity of the Car</label>
-                    <input type="number" name="people" id="people" placeholder="4" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                    <input type="number" name="people" id="people" required placeholder="4" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
                 <!--PRICE input-->
                 <div class="w-8/10">
                     <label for="price">Car's current price</label>
-                    <input type="number" name="price" id="price" placeholder="96.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                    <input type="number" name="price" id="price" required placeholder="96.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
                 <!--LASTPRICE input-->
                 <div class="w-8/10">
                     <label for="lastprice">Car's Discount</label>
-                    <input type="number" name="lastprice" id="lastprice" placeholder="80.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                    <input type="number" name="lastprice" id="lastprice" required placeholder="80.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
-                <button class="bg-gray-500 w-5/10 py-2 rounded-2xl border-2 border-black font-bold text-2xl hover:bg-gray-300">Submit</button>
+                <button class="bg-gray-500 w-5/10 py-2 rounded-2xl border-2 border-black font-bold text-2xl hover:bg-gray-300" id="submit">Submit</button>
             </form>
         </section>
 
