@@ -1,4 +1,6 @@
 //Functions
+
+//Get elements for landing
 export async function getElement(url, htmlInnerElement,) {
     let items = "";
   try {
@@ -33,7 +35,8 @@ export async function getElement(url, htmlInnerElement,) {
   }
 }
 
-export async function postElement(url, newName, newLastname) {
+//Post Elements
+export async function postElement(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPeople, newPrice, newLastPrice) {
   try {
     const res = await fetch(url, {
       method: 'POST',
@@ -41,8 +44,14 @@ export async function postElement(url, newName, newLastname) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        name: newName,
-        lastname: newLastname
+        name:newName,
+        type:newType,
+        img: newImg,
+        litre:newLitre,
+        trans:newTrans,
+        people:newPeople,
+        price:newPrice,
+        lastPrice:newLastPrice
       })
     });
     const data = await res.json();
@@ -51,6 +60,7 @@ export async function postElement(url, newName, newLastname) {
   }
 }
 
+//Delete Elements
 export async function deleteData(url) {
     try {
     await fetch(url, {
@@ -58,5 +68,31 @@ export async function deleteData(url) {
     });
   } catch (error) {
     console.error('Error en DELETE:', error);
+  }
+}
+
+//Update Elements
+export async function putData(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPeople, newPrice, newLastPrice) {
+  try {
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name:newName,
+        type:newType,
+        img: newImg,
+        litre:newLitre,
+        trans:newTrans,
+        people:newPeople,
+        price:newPrice,
+        lastPrice:newLastPrice
+      })
+    });
+
+    const data = await res.json();
+  } catch (error) {
+    console.error('Error en PUT:', error);
   }
 }
