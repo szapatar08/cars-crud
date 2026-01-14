@@ -36,7 +36,7 @@ export async function getElement(url, htmlInnerElement,) {
 }
 
 //Post Elements
-export async function postElement(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPeople, newPrice, newLastPrice) {
+export async function postElement(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPrice, newLastPrice) {
   try {
     const res = await fetch(url, {
       method: 'POST',
@@ -72,7 +72,7 @@ export async function deleteData(url) {
 }
 
 //Update Elements
-export async function putData(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPeople, newPrice, newLastPrice) {
+export async function putData(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPrice, newLastPrice) {
   try {
     const res = await fetch(url, {
       method: 'PUT',
