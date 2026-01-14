@@ -1,4 +1,4 @@
-import {getElement, getElementAdmin} from "./scripts.js"
+import {getElement} from "./scripts.js"
 
 const url = "http://localhost:3000/"
 const popularCarsSection = document.querySelector("#popular-car");

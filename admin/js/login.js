@@ -3,7 +3,7 @@ const users = {
     username:"admin",
     password:"12345"
 }
-localStorage.setItem("logged", "false")
+sessionStorage.setItem("logged", "false")
 
 btn.addEventListener("click", function(e) {
     const username = document.querySelector("#username");
@@ -13,10 +13,9 @@ btn.addEventListener("click", function(e) {
 
     e.preventDefault()
     if(users.username === username.value) {
-        errorMesage.style.display = "none";
         if(users.password === password.value){
             window.location = "index.html";
-            localStorage.setItem("logged", "true")
+            sessionStorage.setItem("logged", "true")
         } else {
             error.textContent = "password";
             errorMesage.style.display = "block";
