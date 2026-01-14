@@ -38,7 +38,6 @@ export async function getElement(url, htmlInnerElement) {
 //Get elements for admin
 export async function getElementAdmin(url, htmlInnerElement) {
     let items = "";
-    console.log(url, htmlInnerElement)
   try {
     const res = await fetch(url);
     const users = await res.json();
