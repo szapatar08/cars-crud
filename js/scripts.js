@@ -1,7 +1,7 @@
 //Functions
 
 //Get elements for landing
-export async function getElement(url, htmlInnerElement,) {
+export async function getElement(url, htmlInnerElement) {
     let items = "";
   try {
     const res = await fetch(url);
@@ -34,6 +34,35 @@ export async function getElement(url, htmlInnerElement,) {
     console.error('Error en GET:', error);
   }
 }
+
+//Get elements for admin
+export async function getElementAdmin(url, htmlInnerElement) {
+    let items = "";
+    console.log(url, htmlInnerElement)
+  try {
+    const res = await fetch(url);
+    const users = await res.json();
+    let user = "";
+    for (user of users) {
+        items += `
+            <tr>
+                <td class="text-center border border-black py-2">${user.name}</td>
+                <td class="text-center border border-black py-2">${user.type}</td>
+                <td class="text-center border border-black py-2">${user.img}</td>
+                <td class="text-center border border-black py-2">${user.litre}L</td>
+                <td class="text-center border border-black py-2">${user.trans}</td>
+                <td class="text-center border border-black py-2">${user.people}</td>
+                <td class="text-center border border-black py-2">${user.price}</td>
+                <td class="text-center border border-black py-2">${user.lastPrice}</td>
+            </tr>
+        `;
+    }
+    htmlInnerElement.innerHTML = items;
+  } catch (error) {
+    console.error('Error en GET:', error);
+  }
+}
+
 
 //Post Elements
 export async function postElement(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPrice, newLastPrice) {
