@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars Crud | Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="w-screen h-screen flex justify-center items-center">
+    <main class="bg-gray-300 w-8/10 h-6/10 p-8 flex flex-col rounded-2xl lg:w-6/10 2xl:w-4/10">
+        <h1 class="font-bold text-3xl text-center mt-16">Log In</h1>
+        <form class="flex flex-col gap-8 h-1/2 justify-between items-center m-auto w-full">
+            <input required type="text" name="username" id="username" placeholder="Username" class="border-2 border-black p-4 rounded-2xl w-8/10">
+            <input required type="password" name="password" id="password" placeholder="Password" class="border-2 border-black p-4 rounded-2xl w-8/10">
+            <button id="btn" class="bg-black text-white font-bold w-5/10 py-2 rounded-2xl hover:bg-gray-700 cursor-pointer">Log In</button>
+        </form>
+        <p id="error-message" class="text-center text-red-500 hidden">The <span id="error"></span> is incorrect, try again</p>
+    </main>
+    <script src="js/login.js"></script>
+</body>
+</html>
