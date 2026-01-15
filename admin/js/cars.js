@@ -1,11 +1,14 @@
-import {getElement, deleteData} from "../../js/scripts.js"
+import {getElement, deleteData, putData} from "../../js/scripts.js"
 
+/*--------Variables and consts---------------*/
 const url = "http://localhost:3000/";
 const tableBody = document.querySelector("tbody");
 const search = document.querySelector("#search");
 
+//Getting the data from json-server
 collectData(url + "cars", tableBody)
 
+/*-------------Event listeners-----------*/
 search.addEventListener("change", function() {
     collectData(url + "cars?q=" + search.value, tableBody)
     search.value = "";
@@ -13,10 +16,21 @@ search.addEventListener("change", function() {
 
 tableBody.addEventListener("click", deleteCar)
 
-function deleteCar (e) {
+tableBody.addEventListener("click", editCar)
+
+/*-----------Functions------------*/
+function deleteCar(e) {
+    deleteData(url + "cars/" + getId(e, "delete"))
+}
+
+function editCar(e) {
+    putData(url + "cars/" + getId(e, "edit"))
+}
+
+function getId(e, clas){
     const element = e.composedPath()[0];
-    if(Array.from(element.classList).includes("delete")){
-       deleteData(url + "cars/" + (element.parentElement).parentElement.getAttribute("id"))
+    if(Array.from(element.classList).includes(clas)){
+       return (element.parentElement).parentElement.getAttribute("id")
     }
 }
 
