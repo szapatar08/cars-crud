@@ -5,8 +5,13 @@ const tBody = document.querySelector("#t-body");
 const submitBtn = document.querySelector("#submit");
 const search = document.querySelector("#search");
 const logedOut = document.querySelector("#loged-out");
+const barMenuBtn = document.querySelector("#bar-menu");
 
 collectData(url + "cars")
+
+barMenuBtn.addEventListener("click", function() {
+    document.querySelector("#aside-bar-menu").classList.toggle("hidden");
+})
 
 submitBtn.addEventListener("click", function(e) {
     e.preventDefault()
