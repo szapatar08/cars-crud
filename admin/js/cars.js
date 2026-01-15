@@ -16,7 +16,7 @@ async function collectData(url_, html) {
     let items = "";
     for (let car of cars) {
         items += `
-            <tr>
+            <tr id="${car.id}">
                 <td class="text-center border border-gray-500 py-2">${car.name}</td>
                 <td class="text-center border border-gray-500 py-2">${car.type}</td>
                 <td class="text-center border border-gray-500 py-2">${car.img}</td>
@@ -25,6 +25,10 @@ async function collectData(url_, html) {
                 <td class="text-center border border-gray-500 py-2">${car.people}</td>
                 <td class="text-center border border-gray-500 py-2">${car.price}</td>
                 <td class="text-center border border-gray-500 py-2">${car.lastPrice}</td>
+                <td class="text-center border border-gray-500 py-2">
+                    <button class="delete border border-black px-2 bg-red-400 text-gray-200 cursor-pointer mr-2">Delete</button>
+                    <button class="edit border px-2 bg-yellow-400 text-black cursor-pointer">Edit</button>
+                </td>
             </tr>
         `
     }
