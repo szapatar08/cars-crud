@@ -29,17 +29,25 @@ tableBody.addEventListener("click", function(e) {
 
         document.querySelector("#edit-modal").classList.remove("hidden")
 
-        editDataFunction(url_, 
-                        document.querySelector("#name"), 
-                        document.querySelector("#type"), 
-                        document.querySelector("#litre"), 
-                        document.querySelector("#trans"), 
-                        document.querySelector("#people"),
-                        document.querySelector("#price"), 
-                        document.querySelector("#lastprice"))
+        editDataFunction(url_,  document.querySelector("#name"), 
+                                document.querySelector("#type"), 
+                                document.querySelector("#img"), 
+                                document.querySelector("#litre"), 
+                                document.querySelector("#trans"), 
+                                document.querySelector("#people"),
+                                document.querySelector("#price"), 
+                                document.querySelector("#lastprice"))
 
         document.querySelector("#edit-submit").addEventListener("click", function(){
-            console.log(url_)
+            putData(url_, document.querySelector("#name").value, 
+                        document.querySelector("#type").value, 
+                        document.querySelector("#img").value, 
+                        document.querySelector("#litre").value, 
+                        document.querySelector("#trans").value, 
+                        document.querySelector("#people").value,
+                        document.querySelector("#price").value, 
+                        document.querySelector("#lastprice").value)
+            document.querySelector("#edit-modal").classList.add("hidden")
         })
     }
 })
@@ -75,10 +83,11 @@ async function collectData(url_, html) {
     html.innerHTML = items
 }
 
-async function editDataFunction(url_, name, type, litre, trans, people, price, lastPrice) {
+async function editDataFunction(url_, name, type, img, litre, trans, people, price, lastPrice) {
     const cars = await getElement(url_);
     name.value = cars.name;
     type.value = cars.type;
+    img.value = cars.img;
     litre.value = cars.litre;
     trans.value = cars.trans;
     people.value = cars.people;
