@@ -14,26 +14,41 @@ search.addEventListener("change", function() {
     search.value = "";
 })
 
-tableBody.addEventListener("click", deleteCar)
+tableBody.addEventListener("click", function(e){
+    const element = e.composedPath()[0];
+    if(Array.from(element.classList).includes("delete")){
+       deleteData(url + "cars/" + (element.parentElement).parentElement.getAttribute("id")) 
+    }
+})
 
-tableBody.addEventListener("click", editCar)
+//Edit
+tableBody.addEventListener("click", function(e) {
+    const element = e.composedPath()[0];
+    if(Array.from(element.classList).includes("edit")){
+        const url_ = url + "cars/" + (element.parentElement).parentElement.getAttribute("id");
+
+        document.querySelector("#edit-modal").classList.remove("hidden")
+
+        editDataFunction(url_, 
+                        document.querySelector("#name"), 
+                        document.querySelector("#type"), 
+                        document.querySelector("#litre"), 
+                        document.querySelector("#trans"), 
+                        document.querySelector("#people"),
+                        document.querySelector("#price"), 
+                        document.querySelector("#lastprice"))
+
+        document.querySelector("#edit-submit").addEventListener("click", function(){
+            console.log(url_)
+        })
+    }
+})
+
+document.querySelector("#close-edit-modal").addEventListener("click", function(){
+    document.querySelector("#edit-modal").classList.add("hidden")
+})
 
 /*-----------Functions------------*/
-function deleteCar(e) {
-    deleteData(url + "cars/" + getId(e, "delete"))
-}
-
-function editCar(e) {
-    putData(url + "cars/" + getId(e, "edit"))
-}
-
-function getId(e, clas){
-    const element = e.composedPath()[0];
-    if(Array.from(element.classList).includes(clas)){
-       return (element.parentElement).parentElement.getAttribute("id")
-    }
-}
-
 async function collectData(url_, html) {
     const cars = await getElement(url_);
     let items = "";
@@ -46,14 +61,27 @@ async function collectData(url_, html) {
                 <td class="text-center border border-gray-500 py-2">${car.litre}L</td>
                 <td class="text-center border border-gray-500 py-2">${car.trans}</td>
                 <td class="text-center border border-gray-500 py-2">${car.people}</td>
-                <td class="text-center border border-gray-500 py-2">${car.price}</td>
-                <td class="text-center border border-gray-500 py-2">${car.lastPrice}</td>
+                <td class="text-center border border-gray-500 py-2">$${car.price}</td>
+                <td class="text-center border border-gray-500 py-2">$${car.lastPrice}</td>
                 <td class="text-center border border-gray-500 py-2">
                     <button class="delete border border-black px-2 bg-red-400 text-gray-200 cursor-pointer mr-2">Delete</button>
-                    <button class="edit border px-2 bg-yellow-400 text-black cursor-pointer">Edit</button>
+                </td>
+                <td class="text-center border border-gray-500 py-2">
+                    <button type="button" class="edit border px-2 bg-yellow-400 text-black cursor-pointer">Edit</button>
                 </td>
             </tr>
         `
     }
     html.innerHTML = items
+}
+
+async function editDataFunction(url_, name, type, litre, trans, people, price, lastPrice) {
+    const cars = await getElement(url_);
+    name.value = cars.name;
+    type.value = cars.type;
+    litre.value = cars.litre;
+    trans.value = cars.trans;
+    people.value = cars.people;
+    price.value = cars.price;
+    lastPrice.value = cars.lastPrice;
 }

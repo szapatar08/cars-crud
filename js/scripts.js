@@ -50,7 +50,7 @@ export async function deleteData(url) {
 }
 
 //Update Elements
-export async function putData(url, newName, newType, newImg, newLitre, newTrans, newPeople, newPrice, newLastPrice) {
+export async function putData(url, newName, newType, newLitre, newTrans, newPeople, newPrice, newLastPrice) {
   try {
     const res = await fetch(url, {
       method: 'PUT',
@@ -60,7 +60,6 @@ export async function putData(url, newName, newType, newImg, newLitre, newTrans,
       body: JSON.stringify({
         name:newName,
         type:newType,
-        img: newImg,
         litre:newLitre,
         trans:newTrans,
         people:newPeople,

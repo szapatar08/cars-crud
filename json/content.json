@@ -8,7 +8,7 @@
             "litre":"90",
             "trans":"Manual",
             "people":"2",
-            "price":"$99.00",
+            "price":"99.00",
             "lastPrice":""
         },
         {
@@ -19,8 +19,8 @@
             "litre":"80",
             "trans":"Manual",
             "people":"2",
-            "price":"$80.00",
-            "lastPrice":"$100.00"
+            "price":"80.00",
+            "lastPrice":"100.00"
         },
         {
             "id":"3",
@@ -30,7 +30,7 @@
             "litre":"70",
             "trans":"Manual",
             "people":"4",
-            "price":"$96.00",
+            "price":"96.00",
             "lastPrice":""
         },
         {
@@ -41,8 +41,8 @@
             "litre":"80",
             "trans":"Manual",
             "people":"2",
-            "price":"$80.00",
-            "lastPrice":"$100.00"
+            "price":"80.00",
+            "lastPrice":"100.00"
         },
         {
             "id":"5",
@@ -52,8 +52,8 @@
             "litre":"70",
             "trans":"Manual",
             "people":"6",
-            "price":"$72.00",
-            "lastPrice":"$80.00"
+            "price":"72.00",
+            "lastPrice":"80.00"
         },
         {
             "id":"6",
@@ -63,7 +63,7 @@
             "litre":"80",
             "trans":"Manual",
             "people":"6",
-            "price":"$80.00",
+            "price":"80.00",
             "lastPrice":""
         },
         {
@@ -74,7 +74,7 @@
             "litre":"90",
             "trans":"Manual",
             "people":"6",
-            "price":"$74.00",
+            "price":"74.00",
             "lastPrice":""
         },
         {
@@ -85,7 +85,7 @@
             "litre":"80",
             "trans":"Manual",
             "people":"6",
-            "price":"$80.00",
+            "price":"80.00",
             "lastPrice":""
         },
         {
@@ -96,8 +96,8 @@
             "litre":"70",
             "trans":"Manual",
             "people":"6",
-            "price":"$72.00",
-            "lastPrice":"$80.00"
+            "price":"72.00",
+            "lastPrice":"80.00"
         },
         {
             "id":"10",
@@ -107,7 +107,7 @@
             "litre":"80",
             "trans":"Manual",
             "people":"6",
-            "price":"$80.00",
+            "price":"80.00",
             "lastPrice":""
         },
         {
@@ -118,7 +118,7 @@
             "litre":"90",
             "trans":"Manual",
             "people":"6",
-            "price":"$74.00",
+            "price":"74.00",
             "lastPrice":""
         },
         {
@@ -129,7 +129,7 @@
             "litre":"80",
             "trans":"Manual",
             "people":"6",
-            "price":"$80.00",
+            "price":"80.00",
             "lastPrice":""
         }
     ]
