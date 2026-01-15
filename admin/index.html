@@ -12,9 +12,9 @@
         }
     </script>
 </head>
-<body class="w-full h-full">
+<body class="w-full h-screen">
     <!--Header-->
-    <header class="bg-gray-300 px-8 py-2 flex justify-between items-center">
+    <header class="bg-gray-300 px-8 py-2 flex justify-between items-center h-1/10">
         <!--Menu Icon-->
         <svg id="bar-menu" class="w-14 cursor-pointer stroke-gray-800 stroke-2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M4 6H20M4 12H20M4 18H20"  stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
         
@@ -22,8 +22,8 @@
         <img src="../imgs/icon.svg" alt="Cars crud icon" class="w-16">
     </header>
 
-    <div class="relative">
-        <aside id="aside-bar-menu" class="fixed h-full flex flex-col justify-around bg-gray-800 text-white w-64 hidden px-4">
+    <div class="relative h-9/10 w-full flex">
+        <aside id="aside-bar-menu" class="fixed h-full flex flex-col justify-around bg-gray-800 text-white w-64 px-4 hidden 2xl:sticky">
             <ul class="flex flex-col gap-8 w-6/10">
                 <li class="underline grid grid-cols-2 gap-2 items-center">
                     <svg class="stroke-gray-500 w-12" viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M9.918 10.0005H7.082C6.66587 9.99708 6.26541 10.1591 5.96873 10.4509C5.67204 10.7427 5.50343 11.1404 5.5 11.5565V17.4455C5.5077 18.3117 6.21584 19.0078 7.082 19.0005H9.918C10.3341 19.004 10.7346 18.842 11.0313 18.5502C11.328 18.2584 11.4966 17.8607 11.5 17.4445V11.5565C11.4966 11.1404 11.328 10.7427 11.0313 10.4509C10.7346 10.1591 10.3341 9.99708 9.918 10.0005Z" stroke-linecap="round" stroke-linejoin="round"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M9.918 4.0006H7.082C6.23326 3.97706 5.52559 4.64492 5.5 5.4936V6.5076C5.52559 7.35629 6.23326 8.02415 7.082 8.0006H9.918C10.7667 8.02415 11.4744 7.35629 11.5 6.5076V5.4936C11.4744 4.64492 10.7667 3.97706 9.918 4.0006Z" stroke-linecap="round" stroke-linejoin="round"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M15.082 13.0007H17.917C18.3333 13.0044 18.734 12.8425 19.0309 12.5507C19.3278 12.2588 19.4966 11.861 19.5 11.4447V5.55666C19.4966 5.14054 19.328 4.74282 19.0313 4.45101C18.7346 4.1592 18.3341 3.9972 17.918 4.00066H15.082C14.6659 3.9972 14.2654 4.1592 13.9687 4.45101C13.672 4.74282 13.5034 5.14054 13.5 5.55666V11.4447C13.5034 11.8608 13.672 12.2585 13.9687 12.5503C14.2654 12.8421 14.6659 13.0041 15.082 13.0007Z" stroke-linecap="round" stroke-linejoin="round"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M15.082 19.0006H17.917C18.7661 19.0247 19.4744 18.3567 19.5 17.5076V16.4936C19.4744 15.6449 18.7667 14.9771 17.918 15.0006H15.082C14.2333 14.9771 13.5256 15.6449 13.5 16.4936V17.5066C13.525 18.3557 14.2329 19.0241 15.082 19.0006Z" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
@@ -40,73 +40,19 @@
             </ul>
             <button id="loged-out" class="bg-gray-500 px-8 py-2 text-white font-bold rounded-lg hover:bg-black focus:bg-black cursor-pointer mx-auto">Log out</button>
         </aside>
-        <main class="grid grid-cols-1 gap-8 md:grid-cols-2 md:pr-16">
-            <section class="p-8">
-                <form class="flex flex-col gap-6 items-center">
-                    <!--NAME input-->
-                    <div class="w-8/10">
-                        <label for="name">Car's Name</label>
-                        <input type="text" name="name" placeholder="Rolls-Royce" id="name" required class="border-2 border-gray-500 rounded-2xl px-4 w-full py-2">
-                    </div>
-                    <!--TYPE input-->
-                    <div class="w-8/10">
-                        <label for="type">Car's Type</label>
-                        <input type="text" name="type" placeholder="Sedan" id="type" required class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
-                    </div>
-                    <!--IMG input-->
-                    <div class="w-8/10">
-                        <label for="img" class="border-2 border-gray-500 p-2 hover:bg-gray-300 rounded-2xl">Upload SVG</label>
-                        <input type="file" name="img" accept=".svg" id="img" required class="hidden">
-                    </div>
-                    <!--LITRE input-->
-                    <div class="w-8/10">
-                        <label for="litre">Car's Litres</label>
-                        <input type="number" name="litre" id="litre" required placeholder="70" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
-                    </div>
-                    <!--TRANS input-->
-                    <div class="w-8/10">
-                        <label for="trans">Car's Transmition</label>
-                        <input type="text" name="trans" id="trans" required placeholder="Manual" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
-                    </div>
-                    <!--PEOPLE input-->
-                    <div class="w-8/10">
-                        <label for="people">People Capacity of the Car</label>
-                        <input type="number" name="people" id="people" required placeholder="4" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
-                    </div>
-                    <!--PRICE input-->
-                    <div class="w-8/10">
-                        <label for="price">Car's current price</label>
-                        <input type="number" name="price" id="price" required placeholder="96.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
-                    </div>
-                    <!--LASTPRICE input-->
-                    <div class="w-8/10">
-                        <label for="lastprice">Car's Discount</label>
-                        <input type="number" name="lastprice" id="lastprice" required placeholder="80.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
-                    </div>
-                    <button class="bg-gray-500 w-5/10 py-2 rounded-2xl border-2 border-black font-bold text-2xl hover:bg-gray-300" id="submit">Submit</button>
-                </form>
+        <main class="h-full w-full flex flex-col gap-8 p-8">
+            <section class="flex justify-between text-2xl font-bold">
+                <article class="bg-gray-300 h-32 w-3/10 rounded-lg flex justify-center items-center">
+                    <p>124.50k <span class="text-xl text-gray-700 font-normal">Total Sales</span></p>
+                </article>
+                <article class="bg-gray-300 h-32 w-3/10 rounded-lg flex justify-center items-center">
+                    <p>24 <span class="text-xl text-gray-700 font-normal">Cars Avaliable</span></p>
+                </article>
+                <article class="bg-gray-300 h-32 w-3/10 rounded-lg flex justify-center items-center">
+                    <p>32 <span class="text-xl text-gray-700 font-normal">Cars Rented</span></p>
+                </article>
             </section>
-
-            <section class="my-8">
-                <h1 class="mb-4 font-bold text-3xl text-center">Cars</h1>
-                <input type="text" name="search" id="search" placeholder="Search Cars" class="placeholder:text-gray-500 block p-4 border-2 border-gray-500 w-full rounded-lg mx-auto my-4">
-                <table class="border-collapse w-full text-xs lg:text-base">
-                    <thead>
-                        <tr>
-                            <th class="border border-black py-2">Name</th>
-                            <th class="border border-black py-2">Type</th>
-                            <th class="border border-black py-2">Img</th>
-                            <th class="border border-black py-2">Litres</th>
-                            <th class="border border-black py-2">Transmition</th>
-                            <th class="border border-black py-2">People</th>
-                            <th class="border border-black py-2">Price</th>
-                            <th class="border border-black py-2">lastprice</th>
-                        </tr>
-                    </thead>
-                    <tbody id="t-body">
-                    </tbody>
-                </table>
-            </section>
+            <section class="h-full bg-gray-300"></section>
         </main>
     </div>
     <script type="module" src="js/content.js"></script>
