@@ -11,6 +11,15 @@ search.addEventListener("change", function() {
     search.value = "";
 })
 
+tableBody.addEventListener("click", deleteCar)
+
+function deleteCar (e) {
+    const element = e.composedPath()[0];
+    if(Array.from(element.classList).includes("delete")){
+        console.log((element.parentElement).parentElement.getAttribute("id"))
+    }
+}
+
 async function collectData(url_, html) {
     const cars = await getElement(url_);
     let items = "";
