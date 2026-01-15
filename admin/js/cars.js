@@ -31,7 +31,7 @@ tableBody.addEventListener("click", function(e) {
 
         editDataFunction(url_,  document.querySelector("#name"), 
                                 document.querySelector("#type"), 
-                                document.querySelector("#img"), 
+                                document.querySelector("#img-label"), 
                                 document.querySelector("#litre"), 
                                 document.querySelector("#trans"), 
                                 document.querySelector("#people"),
@@ -41,7 +41,7 @@ tableBody.addEventListener("click", function(e) {
         document.querySelector("#edit-submit").addEventListener("click", function(){
             putData(url_, document.querySelector("#name").value, 
                         document.querySelector("#type").value, 
-                        document.querySelector("#img").value, 
+                        document.querySelector("#img-label").textContent, 
                         document.querySelector("#litre").value, 
                         document.querySelector("#trans").value, 
                         document.querySelector("#people").value,
@@ -87,7 +87,7 @@ async function editDataFunction(url_, name, type, img, litre, trans, people, pri
     const cars = await getElement(url_);
     name.value = cars.name;
     type.value = cars.type;
-    img.value = cars.img;
+    img.textContent = cars.img;
     litre.value = cars.litre;
     trans.value = cars.trans;
     people.value = cars.people;
