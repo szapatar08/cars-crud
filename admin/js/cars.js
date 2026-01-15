@@ -1,13 +1,14 @@
 import {getElement} from "../../js/scripts.js"
 
 const url = "http://localhost:3000/";
-const barMenuBtn = document.querySelector("#bar-menu");
 const tableBody = document.querySelector("tbody");
+const search = document.querySelector("#search");
 
 collectData(url + "cars", tableBody)
 
-barMenuBtn.addEventListener("click", function() {
-    document.querySelector("#aside-bar-menu").classList.toggle("hidden");
+search.addEventListener("change", function() {
+    collectData(url + "cars?q=" + search.value, tableBody)
+    search.value = "";
 })
 
 async function collectData(url_, html) {

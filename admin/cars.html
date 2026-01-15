@@ -5,16 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cars Crud | Admin</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script>
-        const logged = sessionStorage.getItem("logged");
-        if(logged) {
-            if (logged === "false") {
-                window.location = "login.html"
-            }
-        } else {
-            window.location = "login.html"
-        }
-    </script>
 </head>
 <body class="w-full h-screen">
     <!--Header-->
@@ -44,11 +34,12 @@
             </ul>
             <button id="loged-out" class="bg-gray-500 px-8 py-2 text-white font-bold rounded-lg hover:bg-black focus:bg-black cursor-pointer mx-auto">Log out</button>
         </aside>
-        <main class="h-full w-full flex justify-center items-center">
-            <table class="border-collapse border border-gray-500 overflow-auto block whitespace-nowrap">
+        <main class="h-full w-full flex flex-col items-center">
+            <input type="text" name="search" id="search" placeholder="Search Cars" class="block p-4 border border-gray-300 w-8/10 rounded-lg mx-auto my-8">
+            <table class="border-collapse border border-gray-500 overflow-auto block whitespace-nowrap w-8/10">
                 <thead>
                     <tr>
-                        <th class="border border-gray-500 px-12">Name</th>
+                        <th class="border border-gray-500 px-12 w-full">Name</th>
                         <th class="border border-gray-500 px-12">Type</th>
                         <th class="border border-gray-500 px-12">Img</th>
                         <th class="border border-gray-500 px-12">Litre</th>
@@ -63,5 +54,6 @@
         </main>
     </div>
     <script type="module" src="js/cars.js"></script>
+    <script src="js/scripts.js"></script>
 </body>
 </html>
