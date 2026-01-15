@@ -4,8 +4,38 @@ const url = "http://localhost:3000/"
 const popularCarsSection = document.querySelector("#popular-car");
 const search = document.querySelector("#search");
 
-getElement(url + "cars", popularCarsSection)
+collectData(url + "cars")
 
 search.addEventListener("change", function(){
-    getElement(url + "cars?q=" + search.value, popularCarsSection)
+    collectData(url + "cars?q=" + search.value)
 })
+
+async function collectData(url_) {
+    const cars = await getElement(url_);
+    let items = "";
+    for (let user of cars) {
+        items += `
+                    <article class="bg-white p-8 rounded-2xl hover:shadow-lg">
+                        <div class="flex justify-between items-center">
+                            <h2 class="font-bold text-xl">${user.name} <span class="block text-gray-500 font-bold">${user.type}</span></h2>
+                            <svg class="stroke-gray-500 w-1/10 hover:fill-red-500 hover:stroke-none lg:w-8/100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z" stroke-width="0.984" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                        </div>
+
+                        <div class="flex justify-between my-8">
+                            <img src="imgs/${user.img}" alt="Car banner 1" class="w-6/10 mt-8">
+                            <div class="flex flex-col justify-around text-gray-500">
+                                <p>${user.litre}L</p>
+                                <p>${user.trans}</p>
+                                <p>${user.people} People</p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <p class="font-bold">${user.price}/<span class="text-gray-500">day</span><span class="block  text-gray-500 line-through">${user.lastPrice}</span></p>
+                            <a href="#" class="inline-block bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-900">Rental Now</a>
+                        </div>
+                    </article>
+        `
+    }
+    popularCarsSection.innerHTML = items
+}
