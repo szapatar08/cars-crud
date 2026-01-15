@@ -6,25 +6,37 @@ const submitBtn = document.querySelector("#submit");
 const search = document.querySelector("#search");
 const logedOut = document.querySelector("#loged-out");
 
-async function collectData() {
-    const cars = await getElement(url + "cars");
-    let items = "";
-    for (let car of cars) {
-        items =+ `
-        
-        `
-    }
-}
+collectData(url + "cars")
 
 submitBtn.addEventListener("click", function(e) {
     e.preventDefault()
 })
 
-/*search.addEventListener("change", function(){
-    getElementAdmin(url + "cars?q=" + search.value, tBody)
-})*/
+search.addEventListener("change", function(){
+    collectData(url + "cars?q=" + search.value)
+})
         
 logedOut.addEventListener("click", function() {
     sessionStorage.setItem("logged", "false")
     window.location = "login.html"
 })
+
+async function collectData(url_) {
+    const cars = await getElement(url_);
+    let items = "";
+    for (let car of cars) {
+        items += `
+            <tr>
+                <td class="text-center border border-black py-2">${car.name}</td>
+                <td class="text-center border border-black py-2">${car.type}</td>
+                <td class="text-center border border-black py-2">${car.img}</td>
+                <td class="text-center border border-black py-2">${car.litre}L</td>
+                <td class="text-center border border-black py-2">${car.trans}</td>
+                <td class="text-center border border-black py-2">${car.people}</td>
+                <td class="text-center border border-black py-2">${car.price}</td>
+                <td class="text-center border border-black py-2">${car.lastPrice}</td>
+            </tr>
+        `
+    }
+    tBody.innerHTML = items
+}
