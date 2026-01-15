@@ -1,4 +1,4 @@
-import {getElement} from "../../js/scripts.js"
+import {getElement, deleteData} from "../../js/scripts.js"
 
 const url = "http://localhost:3000/";
 const tableBody = document.querySelector("tbody");
@@ -16,7 +16,7 @@ tableBody.addEventListener("click", deleteCar)
 function deleteCar (e) {
     const element = e.composedPath()[0];
     if(Array.from(element.classList).includes("delete")){
-        console.log((element.parentElement).parentElement.getAttribute("id"))
+       deleteData(url + "cars/" + (element.parentElement).parentElement.getAttribute("id"))
     }
 }
 
