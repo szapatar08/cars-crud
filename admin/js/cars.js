@@ -1,9 +1,9 @@
-import {getElement, deleteData, putData} from "../../js/scripts.js"
+import {getElement, deleteData, putData, postElement} from "../../js/scripts.js"
 
 /*--------Variables and consts---------------*/
 const url = "http://localhost:3000/";
 const search = document.querySelector("#search");
-const addBtn = document.querySelector("#add-btn");
+const addForm = document.querySelector("#add-form")
 
 //Getting the data from json-server
 collectData(document.querySelector("tbody"), url + "cars");
@@ -27,14 +27,20 @@ document.addEventListener("click", function(e){
         editModal.remove("hidden")
         editDataFunction(id)
         document.querySelector("#edit-submit").addEventListener("click",()=>{
-            putDataEdit(editModal, url_)
+            DataEdit(putData,editModal, url_, "name", "type", "img-label", "litre", "trans", "people", "price", "lastprice")
         })
     } else if(Array.from(e.target.classList).includes("close")){
         document.getElementById(e.target.dataset.modal).classList.add("hidden");
-        
+
     } else if(e.target.id === "add-btn"){
         document.querySelector("#add-modal").classList.remove("hidden");
-    }
+    } 
+})
+
+addForm.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const url_ = url + "cars/";
+    DataEdit(postElement,document.querySelector("#add-modal"), url_, "add-name", "add-type", "add-img-label", "add-litre", "add-trans", "add-people", "add-price", "add-lastprice")
 })
 
 
@@ -83,15 +89,15 @@ function editDataFunction(id) {
     });
 }
 
-function putDataEdit(editModal, url_){
-    putData(url_, document.querySelector("#name").value, 
-    document.querySelector("#type").value, 
-    document.querySelector("#img-label").textContent, 
-    document.querySelector("#litre").value, 
-    document.querySelector("#trans").value, 
-    document.querySelector("#people").value,
-    document.querySelector("#price").value, 
-    document.querySelector("#lastprice").value)
+function DataEdit(jsonFunctionName, editModal, url_, name, type, img, litre, trans, people, price, lastPrice){
+    jsonFunctionName(url_, document.querySelector(`#${name}`).value, 
+    document.querySelector(`#${type}`).value, 
+    document.querySelector(`#${img}`).textContent, 
+    document.querySelector(`#${litre}`).value, 
+    document.querySelector(`#${trans}`).value, 
+    document.querySelector(`#${people}`).value,
+    parseFloat(document.querySelector(`#${price}`).value), 
+    parseFloat(document.querySelector(`#${lastPrice}`).value))
 
     editModal.add("hidden")
 }
