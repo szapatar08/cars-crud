@@ -5,7 +5,7 @@ export async function getElement(url) {
   try {
     const res = await fetch(url);
     const data = await res.json();
-    return data
+    localStorage.setItem("cars", JSON.stringify(data))
   } catch (error) {
     console.error('Error en GET:', error);
   }

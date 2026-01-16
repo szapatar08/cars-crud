@@ -7,7 +7,7 @@ const search = document.querySelector("#search");
 const addBtn = document.querySelector("#add-btn");
 
 //Getting the data from json-server
-collectData(url + "cars", tableBody)
+collectData(tableBody)
 
 /*-------------Event listeners-----------*/
 search.addEventListener("change", function() {
@@ -16,13 +16,11 @@ search.addEventListener("change", function() {
 })
 
 tableBody.addEventListener("click", function(e){
-    const element = e.composedPath()[0];
-    if(Array.from(element.classList).includes("delete")){
-       deleteData(url + "cars/" + (element.parentElement).parentElement.getAttribute("id")) 
+    if(Array.from(e.target.classList).includes("delete")){
+        deleteData(url + "cars/" + e.target.dataset.id)
     }
 })
-
-//Edit
+//--Edit--
 tableBody.addEventListener("click", function(e) {
     const element = e.composedPath()[0];
     if(Array.from(element.classList).includes("edit")){
@@ -53,26 +51,29 @@ tableBody.addEventListener("click", function(e) {
     }
 })
 
+//Close modal
 document.querySelector("#close-edit-modal").addEventListener("click", function(){
     document.querySelector("#edit-modal").classList.add("hidden");
 })
 
-//Add
+//--Add--
 addBtn.addEventListener("click", function() {
     document.querySelector("#add-modal").classList.remove("hidden");
 })
 
+//Close modal
 document.querySelector("#close-add-modal").addEventListener("click", function(){
     document.querySelector("#add-modal").classList.add("hidden");
 })
 
 /*-----------Functions------------*/
-async function collectData(url_, html) {
-    const cars = await getElement(url_);
+async function collectData(html) {
+    await getElement(url + "cars")
+    const cars = JSON.parse(localStorage.getItem("cars"));
     let items = "";
     for (let car of cars) {
         items += `
-            <tr id="${car.id}">
+            <tr>
                 <td class="text-center border border-gray-500 py-2">${car.name}</td>
                 <td class="text-center border border-gray-500 py-2">${car.type}</td>
                 <td class="text-center border border-gray-500 py-2">${car.img}</td>
@@ -82,10 +83,10 @@ async function collectData(url_, html) {
                 <td class="text-center border border-gray-500 py-2">$${car.price}</td>
                 <td class="text-center border border-gray-500 py-2">$${car.lastPrice}</td>
                 <td class="text-center border border-gray-500 py-2">
-                    <button class="delete border border-black px-2 bg-red-400 text-gray-200 cursor-pointer mr-2">Delete</button>
+                    <button class="delete border border-black px-2 bg-red-400 text-gray-200 cursor-pointer mr-2" data-id="${car.id}">Delete</button>
                 </td>
                 <td class="text-center border border-gray-500 py-2">
-                    <button type="button" class="edit border px-2 bg-yellow-400 text-black cursor-pointer">Edit</button>
+                    <button type="button" class="edit border px-2 bg-yellow-400 text-black cursor-pointer" data-id="${car.id}">Edit</button>
                 </td>
             </tr>
         `

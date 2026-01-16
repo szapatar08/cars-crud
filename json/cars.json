@@ -1,94 +1,6 @@
 {
   "cars": [
     {
-      "id": "2",
-      "name": "Nissan GT-R",
-      "type": "Sport",
-      "img": "car-banner-2.svg",
-      "litre": "80",
-      "trans": "Manual",
-      "people": "2",
-      "price": "80.00",
-      "lastPrice": "100.00"
-    },
-    {
-      "id": "3",
-      "name": "Rolls-Royce",
-      "type": "Sedan",
-      "img": "car-banner-1.svg",
-      "litre": "70",
-      "trans": "Manual",
-      "people": "4",
-      "price": "96.00",
-      "lastPrice": ""
-    },
-    {
-      "id": "4",
-      "name": "Nissan GT-R",
-      "type": "Sport",
-      "img": "car-banner-2.svg",
-      "litre": "80",
-      "trans": "Manual",
-      "people": "2",
-      "price": "80.00",
-      "lastPrice": "100.00"
-    },
-    {
-      "id": "5",
-      "name": "All New Rush",
-      "type": "SUV",
-      "img": "car-banner-1.svg",
-      "litre": "70",
-      "trans": "Manual",
-      "people": "6",
-      "price": "72.00",
-      "lastPrice": "80.00"
-    },
-    {
-      "id": "6",
-      "name": "CR-V",
-      "type": "SUV",
-      "img": "car-banner-2.svg",
-      "litre": "80",
-      "trans": "Manual",
-      "people": "6",
-      "price": "80.00",
-      "lastPrice": ""
-    },
-    {
-      "id": "7",
-      "name": "All New Terios",
-      "type": "SUV",
-      "img": "car-banner-1.svg",
-      "litre": "90",
-      "trans": "Manual",
-      "people": "6",
-      "price": "74.00",
-      "lastPrice": ""
-    },
-    {
-      "id": "8",
-      "name": "CR-V",
-      "type": "SUV",
-      "img": "car-banner-2.svg",
-      "litre": "80",
-      "trans": "Manual",
-      "people": "6",
-      "price": "80.00",
-      "lastPrice": ""
-    },
-    {
-      "id": "9",
-      "name": "All New Rush",
-      "type": "SUV",
-      "img": "car-banner-2.svg",
-      "litre": "70",
-      "trans": "Manual",
-      "people": "6",
-      "price": "72.00",
-      "lastPrice": "80.00"
-    },
-    {
       "id": "10",
       "name": "CR-V",
       "type": "SUV",
@@ -108,17 +20,6 @@
       "trans": "Manual",
       "people": "6",
       "price": "74.00",
-      "lastPrice": ""
-    },
-    {
-      "id": "12",
-      "name": "CR-V",
-      "type": "SUV",
-      "img": "car-banner-1.svg",
-      "litre": "80",
-      "trans": "Manual",
-      "people": "6",
-      "price": "80.00",
       "lastPrice": ""
     }
   ]
