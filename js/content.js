@@ -4,14 +4,16 @@ const url = "http://localhost:3000/"
 const popularCarsSection = document.querySelector("#popular-car");
 const search = document.querySelector("#search");
 
-collectData(url + "cars")
+collectData(popularCarsSection,url + "cars")
 
-search.addEventListener("change", function(){
-    collectData(url + "cars?q=" + search.value)
+search.addEventListener("change", function() {
+    collectData(popularCarsSection, url + "cars?q=" + search.value)
+    search.value = "";
 })
 
-async function collectData(url_) {
-    const cars = await getElement(url_);
+async function collectData(html,url_) {
+    await getElement(url_);
+    const cars = JSON.parse(localStorage.getItem("cars"));
     let items = "";
     for (let user of cars) {
         items += `
@@ -37,5 +39,5 @@ async function collectData(url_) {
                     </article>
         `
     }
-    popularCarsSection.innerHTML = items
+    html.innerHTML = items
 }

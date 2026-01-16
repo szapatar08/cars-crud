@@ -6,11 +6,11 @@ const search = document.querySelector("#search");
 const addBtn = document.querySelector("#add-btn");
 
 //Getting the data from json-server
-collectData(document.querySelector("tbody"))
+collectData(document.querySelector("tbody"), url + "cars");
 
 /*-------------Event listeners-----------*/
 search.addEventListener("change", function() {
-    collectData(url + "cars?q=" + search.value, tableBody)
+    collectData(document.querySelector("tbody"), url + "cars?q=" + search.value)
     search.value = "";
 })
 
@@ -40,8 +40,8 @@ addBtn.addEventListener("click", function() {
 })
 
 /*-----------Functions------------*/
-async function collectData(html) {
-    await getElement(url + "cars")
+async function collectData(html, url_) {
+    await getElement(url_)
     const cars = JSON.parse(localStorage.getItem("cars"));
     let items = "";
     for (let car of cars) {
@@ -65,6 +65,7 @@ async function collectData(html) {
         `
     }
     html.innerHTML = items
+    return cars
 }
 
 function editDataFunction(id) {
