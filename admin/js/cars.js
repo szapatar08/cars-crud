@@ -4,6 +4,7 @@ import {getElement, deleteData, putData} from "../../js/scripts.js"
 const url = "http://localhost:3000/";
 const tableBody = document.querySelector("tbody");
 const search = document.querySelector("#search");
+const addBtn = document.querySelector("#add-btn");
 
 //Getting the data from json-server
 collectData(url + "cars", tableBody)
@@ -53,7 +54,16 @@ tableBody.addEventListener("click", function(e) {
 })
 
 document.querySelector("#close-edit-modal").addEventListener("click", function(){
-    document.querySelector("#edit-modal").classList.add("hidden")
+    document.querySelector("#edit-modal").classList.add("hidden");
+})
+
+//Add
+addBtn.addEventListener("click", function() {
+    document.querySelector("#add-modal").classList.remove("hidden");
+})
+
+document.querySelector("#close-add-modal").addEventListener("click", function(){
+    document.querySelector("#add-modal").classList.add("hidden");
 })
 
 /*-----------Functions------------*/

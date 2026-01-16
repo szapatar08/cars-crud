@@ -35,7 +35,10 @@
             <button id="loged-out" class="bg-gray-500 px-8 py-2 text-white font-bold rounded-lg hover:bg-black focus:bg-black cursor-pointer mx-auto">Log out</button>
         </aside>
         <main class="h-full w-full flex flex-col items-center">
-            <input type="text" name="search" id="search" placeholder="Search Cars" class="block p-4 border border-gray-300 w-8/10 rounded-lg mx-auto my-8">
+            <section class="flex w-8/10 items-center gap-8">
+                <input type="text" name="search" id="search" placeholder="Search Cars" class="block p-4 border border-gray-300 w-8/10 rounded-lg mx-auto my-8">
+                <button class="w-2/10 bg-gray-500 rounded-2xl cursor-pointer font-bold text-7xl text-gray-200" id="add-btn">+</button>
+            </section>
             <table class="border-collapse border border-gray-500 overflow-auto block whitespace-nowrap w-8/10">
                 <thead>
                     <tr>
@@ -56,13 +59,13 @@
         </main>
     </div>
 
-    <div id="edit-modal" class="bg-gray-200 fixed left-0 bottom-0 right-0 top-0 m-auto h-6/10 w-1/2 rounded-lg flex flex-col items-center hidden gap-2">
-        <section class="relative w-full text-center">
+    <div id="edit-modal" class="bg-gray-200 fixed left-0 bottom-0 right-0 top-0 m-auto h-6/10 w-9/10 rounded-lg flex flex-col items-center gap-2 lg:w-1/2 hidden">
+        <section class="relative w-full text-center flex items-center justify-around">
             <h1 class="text-3xl font-bold my-4">Edit page</h1>
-            <button class="absolute right-5 top-5 bg-red-500 w-8 h-8 rounded-full text-white cursor-pointer" id="close-edit-modal">X</button>
+            <button class="md:absolute right-5 top-5 bg-red-500 w-8 h-8 rounded-full text-white cursor-pointer" id="close-edit-modal">X</button>
         </section>
-        <p>Elements will be modify when you click submit</p>
-        <form class="flex flex-col gap-6 flex-wrap h-8/10">
+        <p class="text-center">Elements will be modify when you click submit</p>
+        <form class="flex flex-col gap-6 flex-wrap h-8/10 items-center">
                 <!--NAME input-->
                 <div class="w-4/10">
                     <label for="name">Car's Name</label>
@@ -104,6 +107,57 @@
                     <input type="number" name="lastprice" id="lastprice" placeholder="80.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
                 <button type="button" class="bg-gray-500 w-4/10 py-2 rounded-2xl border-2 border-black font-bold text-2xl hover:bg-gray-300" id="edit-submit">Submit</button>
+            </form>
+    </div>
+
+    <div id="add-modal" class="bg-gray-200 fixed left-0 bottom-0 right-0 top-0 m-auto h-6/10 w-9/10 rounded-lg flex flex-col items-center gap-2 lg:w-1/2 hidden">
+        <section class="relative w-full text-center flex items-center justify-around">
+            <h1 class="text-3xl font-bold my-4">Create page</h1>
+            <button class="md:absolute right-5 top-5 bg-red-500 w-8 h-8 rounded-full text-white cursor-pointer" id="close-add-modal">X</button>
+        </section>
+        <p class="text-center">Elements will be modify when you click submit</p>
+        <form class="flex flex-col gap-6 flex-wrap h-8/10 items-center">
+                <!--NAME input-->
+                <div class="w-4/10">
+                    <label for="name">Car's Name</label>
+                    <input type="text" name="name" placeholder="Rolls-Royce" id="add-name" class="border-2 border-gray-500 rounded-2xl px-4 w-full py-2">
+                </div>
+                <!--TYPE input-->
+                <div class="w-4/10">
+                    <label for="type">Car's Type</label>
+                    <input type="text" name="type" placeholder="Sedan" id="add-type" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                </div>
+                <!--IMG input-->
+                <div class="w-4/10">
+                    <label for="img" id="img-label" class="border-2 border-gray-500 p-2 hover:bg-gray-300 rounded-2xl">Upload SVG</label>
+                    <input type="file" name="img" accept=".svg" id="add-img" class="hidden">
+                </div>
+                <!--LITRE input-->
+                <div class="w-4/10">
+                    <label for="litre">Car's Litres</label>
+                    <input type="number" name="litre" id="add-litre" placeholder="70" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                </div>
+                <!--TRANS input-->
+                <div class="w-4/10">
+                    <label for="trans">Car's Transmition</label>
+                    <input type="text" name="trans" id="trans" placeholder="add-Manual" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                </div>
+                <!--PEOPLE input-->
+                <div class="w-4/10">
+                    <label for="people">People Capacity of the Car</label>
+                    <input type="number" name="people" id="add-people" placeholder="4" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                </div>
+                <!--PRICE input-->
+                <div class="w-4/10">
+                    <label for="price">Car's current price</label>
+                    <input type="number" name="price" id="add-price" placeholder="96.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                </div>
+                <!--LASTPRICE input-->
+                <div class="w-4/10">
+                    <label for="lastprice">Car's Discount</label>
+                    <input type="number" name="lastprice" id="add-lastprice" placeholder="80.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
+                </div>
+                <button type="button" class="bg-gray-500 w-4/10 py-2 rounded-2xl border-2 border-black font-bold text-2xl hover:bg-gray-300" id="add-submit">Submit</button>
             </form>
     </div>
     <script type="module" src="js/cars.js"></script>
