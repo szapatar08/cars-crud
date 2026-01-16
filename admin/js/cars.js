@@ -31,13 +31,12 @@ document.addEventListener("click", function(e){
         })
     } else if(Array.from(e.target.classList).includes("close")){
         document.getElementById(e.target.dataset.modal).classList.add("hidden");
+        
+    } else if(e.target.id === "add-btn"){
+        document.querySelector("#add-modal").classList.remove("hidden");
     }
 })
 
-//--Add--
-addBtn.addEventListener("click", function() {
-    document.querySelector("#add-modal").classList.remove("hidden");
-})
 
 /*-----------Functions------------*/
 async function collectData(html, url_) {
