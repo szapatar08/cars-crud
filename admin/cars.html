@@ -7,7 +7,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="w-full h-screen">
-    <!--Header-->
+    <!-------Header------->
     <header class="bg-gray-300 px-8 py-2 flex justify-between items-center h-1/10">
         <!--Menu Icon-->
         <svg id="bar-menu" class="w-14 cursor-pointer stroke-gray-800 stroke-2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M4 6H20M4 12H20M4 18H20"  stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
@@ -16,6 +16,7 @@
         <img src="../imgs/icon.svg" alt="Cars crud icon" class="w-16">
     </header>
 
+    <!-------Main------->
     <div class="relative h-9/10 w-full flex">
         <aside id="aside-bar-menu" class="fixed h-full flex flex-col justify-around bg-gray-800 text-white w-64 px-4 hidden 2xl:sticky">
             <ul class="flex flex-col gap-8 w-6/10">
@@ -59,6 +60,8 @@
         </main>
     </div>
 
+    <!-------Modals------->
+    <!--Edit-->
     <div id="edit-modal" class="bg-gray-200 fixed left-0 bottom-0 right-0 top-0 m-auto h-6/10 w-9/10 rounded-lg flex flex-col items-center gap-2 lg:w-1/2 hidden">
         <section class="relative w-full text-center flex items-center justify-around">
             <h1 class="text-3xl font-bold my-4">Edit page</h1>
@@ -110,6 +113,7 @@
             </form>
     </div>
 
+    <!--Add-->
     <div id="add-modal" class="bg-gray-200 fixed left-0 bottom-0 right-0 top-0 m-auto h-6/10 w-9/10 rounded-lg flex flex-col items-center gap-2 lg:w-1/2 hidden">
         <section class="relative w-full text-center flex items-center justify-around">
             <h1 class="text-3xl font-bold my-4">Create page</h1>

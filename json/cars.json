@@ -9,7 +9,8 @@
       "trans": "Manual",
       "people": "6",
       "price": "80.00",
-      "lastPrice": ""
+      "lastPrice": "",
+      "isLike": "true"
     },
     {
       "id": "11",
@@ -20,18 +21,8 @@
       "trans": "Manual",
       "people": "6",
       "price": "74.00",
-      "lastPrice": ""
-    },
-    {
-      "name": "nissan",
-      "type": "Sport",
-      "img": "Upload SVG",
-      "litre": "80",
-      "trans": "Automatic",
-      "people": "2",
-      "price": 120,
-      "lastPrice": 150,
-      "id": "egZesC1"
+      "lastPrice": "",
+      "isLike": "false"
     }
   ]
 }

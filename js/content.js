@@ -11,16 +11,48 @@ search.addEventListener("change", function() {
     search.value = "";
 })
 
+document.addEventListener("click", (e) => {
+    let like = "false"
+    if(Array.from(e.target.classList).includes("like")){
+        if(e.target.dataset.like === "false"){
+            like = "true";
+        }
+        (async ()=>{
+            try {
+                const res = await fetch(url + "cars/" + e.target.dataset.id, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    isLike: like
+                })
+                });
+
+                const data = await res.json();
+            } catch (error) {
+                console.error('Error en PUT:', error);
+            }
+        })()
+    }
+})
+
 async function collectData(html,url_) {
     await getElement(url_);
     const cars = JSON.parse(localStorage.getItem("cars"));
     let items = "";
+    let color = "";
     for (let user of cars) {
+        if(user.isLike === "false"){
+            color = "text-gray-500";
+        } else {
+            color = "text-red-500";
+        }
         items += `
                     <article class="bg-white p-8 rounded-2xl hover:shadow-lg">
                         <div class="flex justify-between items-center">
                             <h2 class="font-bold text-xl">${user.name} <span class="block text-gray-500 font-bold">${user.type}</span></h2>
-                            <svg class="stroke-gray-500 w-1/10 hover:fill-red-500 hover:stroke-none lg:w-8/100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z" stroke-width="0.984" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                            <i class="like fa-solid fa-heart ${color} w-1/10 cursor-pointer lg:w-8/100" data-id="${user.id}" data-like="${user.isLike}"></i>
                         </div>
 
                         <div class="flex justify-between my-8">
