@@ -2,12 +2,11 @@ import {getElement, deleteData, putData} from "../../js/scripts.js"
 
 /*--------Variables and consts---------------*/
 const url = "http://localhost:3000/";
-const tableBody = document.querySelector("tbody");
 const search = document.querySelector("#search");
 const addBtn = document.querySelector("#add-btn");
 
 //Getting the data from json-server
-collectData(tableBody)
+collectData(document.querySelector("tbody"))
 
 /*-------------Event listeners-----------*/
 search.addEventListener("change", function() {
@@ -15,55 +14,29 @@ search.addEventListener("change", function() {
     search.value = "";
 })
 
-tableBody.addEventListener("click", function(e){
+document.addEventListener("click", function(e){
+    const id = e.target.dataset.id;
+    const url_ = url + "cars/" + id;
+
     if(Array.from(e.target.classList).includes("delete")){
-        deleteData(url + "cars/" + e.target.dataset.id)
-    }
-})
-//--Edit--
-tableBody.addEventListener("click", function(e) {
-    const element = e.composedPath()[0];
-    if(Array.from(element.classList).includes("edit")){
-        const url_ = url + "cars/" + (element.parentElement).parentElement.getAttribute("id");
+        deleteData(url_)
 
-        document.querySelector("#edit-modal").classList.remove("hidden")
+    } else if (Array.from(e.target.classList).includes("edit")){
+        const editModal = document.querySelector("#edit-modal").classList
 
-        editDataFunction(url_,  document.querySelector("#name"), 
-                                document.querySelector("#type"), 
-                                document.querySelector("#img-label"), 
-                                document.querySelector("#litre"), 
-                                document.querySelector("#trans"), 
-                                document.querySelector("#people"),
-                                document.querySelector("#price"), 
-                                document.querySelector("#lastprice"))
-
-        document.querySelector("#edit-submit").addEventListener("click", function(){
-            putData(url_, document.querySelector("#name").value, 
-                        document.querySelector("#type").value, 
-                        document.querySelector("#img-label").textContent, 
-                        document.querySelector("#litre").value, 
-                        document.querySelector("#trans").value, 
-                        document.querySelector("#people").value,
-                        document.querySelector("#price").value, 
-                        document.querySelector("#lastprice").value)
-            document.querySelector("#edit-modal").classList.add("hidden")
+        editModal.remove("hidden")
+        editDataFunction(id)
+        document.querySelector("#edit-submit").addEventListener("click",()=>{
+            putDataEdit(editModal, url_)
         })
+    } else if(Array.from(e.target.classList).includes("close")){
+        document.getElementById(e.target.dataset.modal).classList.add("hidden");
     }
-})
-
-//Close modal
-document.querySelector("#close-edit-modal").addEventListener("click", function(){
-    document.querySelector("#edit-modal").classList.add("hidden");
 })
 
 //--Add--
 addBtn.addEventListener("click", function() {
     document.querySelector("#add-modal").classList.remove("hidden");
-})
-
-//Close modal
-document.querySelector("#close-add-modal").addEventListener("click", function(){
-    document.querySelector("#add-modal").classList.add("hidden");
 })
 
 /*-----------Functions------------*/
@@ -94,14 +67,31 @@ async function collectData(html) {
     html.innerHTML = items
 }
 
-async function editDataFunction(url_, name, type, img, litre, trans, people, price, lastPrice) {
-    const cars = await getElement(url_);
-    name.value = cars.name;
-    type.value = cars.type;
-    img.textContent = cars.img;
-    litre.value = cars.litre;
-    trans.value = cars.trans;
-    people.value = cars.people;
-    price.value = cars.price;
-    lastPrice.value = cars.lastPrice;
+function editDataFunction(id) {
+    const cars = JSON.parse(localStorage.getItem("cars"))
+    cars.forEach(cars => {
+        if (id === cars.id){
+            document.querySelector("#name").value = cars.name;
+            document.querySelector("#type").value = cars.type;
+            document.querySelector("#img-label").textContent = cars.img;
+            document.querySelector("#litre").value = cars.litre;
+            document.querySelector("#trans").value = cars.trans;
+            document.querySelector("#people").value = cars.people;
+            document.querySelector("#price").value = cars.price;
+            document.querySelector("#lastprice").value = cars.lastPrice;
+        }
+    });
+}
+
+function putDataEdit(editModal, url_){
+    putData(url_, document.querySelector("#name").value, 
+    document.querySelector("#type").value, 
+    document.querySelector("#img-label").textContent, 
+    document.querySelector("#litre").value, 
+    document.querySelector("#trans").value, 
+    document.querySelector("#people").value,
+    document.querySelector("#price").value, 
+    document.querySelector("#lastprice").value)
+
+    editModal.add("hidden")
 }

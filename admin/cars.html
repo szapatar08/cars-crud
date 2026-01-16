@@ -62,7 +62,7 @@
     <div id="edit-modal" class="bg-gray-200 fixed left-0 bottom-0 right-0 top-0 m-auto h-6/10 w-9/10 rounded-lg flex flex-col items-center gap-2 lg:w-1/2 hidden">
         <section class="relative w-full text-center flex items-center justify-around">
             <h1 class="text-3xl font-bold my-4">Edit page</h1>
-            <button class="md:absolute right-5 top-5 bg-red-500 w-8 h-8 rounded-full text-white cursor-pointer" id="close-edit-modal">X</button>
+            <button class="close md:absolute right-5 top-5 bg-red-500 w-8 h-8 rounded-full text-white cursor-pointer" data-modal="edit-modal">X</button>
         </section>
         <p class="text-center">Elements will be modify when you click submit</p>
         <form class="flex flex-col gap-6 flex-wrap h-8/10 items-center">
@@ -106,14 +106,14 @@
                     <label for="lastprice">Car's Discount</label>
                     <input type="number" name="lastprice" id="lastprice" placeholder="80.00" class="border-2 border-gray-500 rounded-2xl px-4 w-full p-2">
                 </div>
-                <button type="button" class="bg-gray-500 w-4/10 py-2 rounded-2xl border-2 border-black font-bold text-2xl hover:bg-gray-300" id="edit-submit">Submit</button>
+                <button type="button" class="bg-gray-500 w-4/10 py-2 rounded-2xl border-2 border-black font-bold text-2xl hover:bg-gray-300 cursor-pointer" id="edit-submit">Submit</button>
             </form>
     </div>
 
     <div id="add-modal" class="bg-gray-200 fixed left-0 bottom-0 right-0 top-0 m-auto h-6/10 w-9/10 rounded-lg flex flex-col items-center gap-2 lg:w-1/2 hidden">
         <section class="relative w-full text-center flex items-center justify-around">
             <h1 class="text-3xl font-bold my-4">Create page</h1>
-            <button class="md:absolute right-5 top-5 bg-red-500 w-8 h-8 rounded-full text-white cursor-pointer" id="close-add-modal">X</button>
+            <button class="close md:absolute right-5 top-5 bg-red-500 w-8 h-8 rounded-full text-white cursor-pointer" data-modal="add-modal">X</button>
         </section>
         <p class="text-center">Elements will be modify when you click submit</p>
         <form class="flex flex-col gap-6 flex-wrap h-8/10 items-center">
